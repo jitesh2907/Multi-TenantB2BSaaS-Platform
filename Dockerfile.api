@@ -1,0 +1,15 @@
+FROM node:24-alpine
+
+WORKDIR /app
+
+COPY package.json tsconfig.json ./
+RUN npm install --no-audit --no-fund --omit=dev pg redis
+
+COPY src ./src
+COPY scripts ./scripts
+COPY db ./db
+
+ENV NODE_ENV=production
+EXPOSE 3001
+
+CMD ["node", "src/server.ts"]

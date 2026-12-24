@@ -1,0 +1,30 @@
+# Dependencies & build artifacts
+node_modules/
+web/node_modules/
+web/.next/
+web/out/
+dist/
+build/
+coverage/
+
+# Local environment files & secrets (keep .env.example committed)
+.env
+.env.*
+!.env.example
+*.local
+
+# Certificates, private keys, and Stripe/API secret dumps
+*.pem
+*.key
+*.p12
+*.secret
+stripe-keys.json
+.stripe/
+
+# Local persistent Docker/DB/cache data & OS artifacts
+postgres_data/
+redis_data/
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db

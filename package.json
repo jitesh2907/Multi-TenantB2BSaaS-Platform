@@ -1,0 +1,17 @@
+{
+  "name": "multi-tenant-b2b-saas-platform",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.ts",
+    "worker": "node scripts/usageFlushWorker.ts",
+    "seed": "node scripts/seed.ts",
+    "lint": "node scripts/lint.ts",
+    "test": "node --test tests/*.test.ts",
+    "load:bench": "node scripts/runLoadBenchmark.ts"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  }
+}
