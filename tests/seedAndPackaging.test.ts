@@ -89,6 +89,14 @@ test('Reproducible packaging files (.gitignore, .env.example, docker-compose.yml
   assert.match(gitignore, /^!\.env\.example$/m);
   assert.match(gitignore, /\*\.key/);
   assert.match(gitignore, /node_modules\//);
+  assert.match(gitignore, /\.vercel\//);
+
+  const webVercel = JSON.parse(readFileSync('web/vercel.json', 'utf8')) as {
+    framework?: string;
+    outputDirectory?: string;
+  };
+  assert.equal(webVercel.framework, 'nextjs');
+  assert.equal(webVercel.outputDirectory, '.next');
 
   const envExample = readFileSync('.env.example', 'utf8');
   assert.match(envExample, /DATABASE_URL=postgres:\/\/app_user:/);

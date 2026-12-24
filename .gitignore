@@ -3,6 +3,8 @@ node_modules/
 web/node_modules/
 web/.next/
 web/out/
+web/.vercel/
+.vercel/
 dist/
 build/
 coverage/
