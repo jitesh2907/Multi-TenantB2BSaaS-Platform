@@ -1,4 +1,4 @@
-import type { DbClient, DbPool } from './types.ts';
+import type { DbClient, DbPool } from '../stores/types.ts';
 
 /**
  * Runs a callback inside a PostgreSQL transaction with `app.current_tenant_id`
