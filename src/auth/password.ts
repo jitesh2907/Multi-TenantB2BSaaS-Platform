@@ -1,6 +1,21 @@
-import { argon2 as nodeArgon2, randomBytes, timingSafeEqual } from 'node:crypto';
+import * as nodeCrypto from 'node:crypto';
 import { promisify } from 'node:util';
 
+type NodeArgon2Fn = (
+  algorithm: 'argon2d' | 'argon2i' | 'argon2id',
+  parameters: {
+    message: string | Buffer;
+    nonce: string | Buffer;
+    memory: number;
+    passes: number;
+    parallelism: number;
+    tagLength: number;
+  },
+  callback: (err: Error | null, derivedKey: Buffer) => void,
+) => void;
+
+const nodeArgon2 = (nodeCrypto as unknown as { argon2: NodeArgon2Fn }).argon2;
+const { randomBytes, timingSafeEqual } = nodeCrypto;
 const argon2Async = promisify(nodeArgon2);
 
 export interface Argon2Options {

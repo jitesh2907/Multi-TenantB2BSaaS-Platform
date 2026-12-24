@@ -117,7 +117,8 @@ export async function createRuntimeStores(
   let redisClient: RedisClient | null = null;
 
   if (env.DATABASE_URL) {
-    const pgMod = (await import('pg')) as {
+    const pgModuleName = 'pg';
+    const pgMod = (await import(pgModuleName)) as {
       default?: {
         Pool: new (opts: { connectionString: string; max?: number }) => DbPool & {
           end: () => Promise<void>;
@@ -159,7 +160,8 @@ export async function createRuntimeStores(
   }
 
   if (env.REDIS_URL) {
-    const redisMod = (await import('redis')) as {
+    const redisModuleName = 'redis';
+    const redisMod = (await import(redisModuleName)) as {
       createClient: (opts: { url: string }) => NodeRedisLike;
     };
     const rawRedis = redisMod.createClient({ url: env.REDIS_URL });

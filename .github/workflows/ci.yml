@@ -74,13 +74,14 @@ jobs:
           psql "$ADMIN_DATABASE_URL" -v ON_ERROR_STOP=1 -f db/tests/verify_security_pentest.sql
 
       - name: Install backend TypeScript & DB/Redis drivers for CI
-        run: npm install --no-save pg redis typescript @types/node
+        run: npm install --no-save pg @types/pg redis typescript @types/node
 
-      - name: Install frontend dependencies & run Next.js typecheck
+      - name: Install frontend dependencies, typecheck & verify Next.js Vercel build
         working-directory: web
         run: |
           npm install --no-audit --no-fund
           npx tsc --noEmit
+          npm run build
 
       - name: Run linter
         run: npm run lint

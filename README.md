@@ -136,4 +136,12 @@ psql "$ADMIN_DATABASE_URL" -v ON_ERROR_STOP=1 -f db/tests/verify_phase4_schema.s
 psql "$ADMIN_DATABASE_URL" -v ON_ERROR_STOP=1 -f db/tests/verify_security_pentest.sql
 ```
 
-GitHub Actions CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) provisions `postgres:17-alpine` + `redis:7-alpine`, applies all migrations, runs every SQL verification script, runs `npm run lint`, TypeScript `tsc --noEmit` (backend & `web/`), `npm test` (with `TEST_DATABASE_URL` connected as `app_user`), `npm run seed`, and `npm run load:bench` on every push and PR.
+GitHub Actions CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) provisions `postgres:17-alpine` + `redis:7-alpine`, applies all migrations, runs every SQL verification script, runs `npm run lint`, TypeScript `tsc --noEmit` (backend & `web/`), `npm run build` in `web/`, `npm test` (with `TEST_DATABASE_URL` connected as `app_user`), `npm run seed`, and `npm run load:bench` on every push and PR.
+
+---
+
+## Vercel Frontend Deployment (`web/`)
+
+1. Import `jitesh2907/Multi-TenantB2BSaaS-Platform` into Vercel and set **Root Directory** to `web` (using [`web/vercel.json`](web/vercel.json)).
+2. Add `API_INTERNAL_URL` in Vercel Environment Variables (see [`web/.env.example`](web/.env.example)) pointing to your hosted Backend API URL (`https://...`) so `/api/*` proxies same-origin for `HttpOnly; SameSite=Lax` refresh cookies.
+3. On your hosted Backend API, set `CORS_ORIGIN` and `APP_BASE_URL` to your `https://<app>.vercel.app` URL and set `COOKIE_SECURE=true`.

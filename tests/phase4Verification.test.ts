@@ -308,8 +308,12 @@ test('Phase 4 verification checklist: webhook upgrade, event replay deduplicatio
     (l) => l.tenant_id === tenantId && l.action === 'billing.plan_changed',
   );
   assert.equal(planChangedLogs.length, 2);
-  assert.equal(planChangedLogs[0].metadata.before?.plan_id, 'free');
-  assert.equal(planChangedLogs[0].metadata.after?.plan_id, 'pro');
-  assert.equal(planChangedLogs[1].metadata.before?.plan_id, 'pro');
-  assert.equal(planChangedLogs[1].metadata.after?.plan_id, 'free');
+  const log0Before = planChangedLogs[0].metadata.before as Record<string, unknown> | undefined;
+  const log0After = planChangedLogs[0].metadata.after as Record<string, unknown> | undefined;
+  const log1Before = planChangedLogs[1].metadata.before as Record<string, unknown> | undefined;
+  const log1After = planChangedLogs[1].metadata.after as Record<string, unknown> | undefined;
+  assert.equal(log0Before?.plan_id, 'free');
+  assert.equal(log0After?.plan_id, 'pro');
+  assert.equal(log1Before?.plan_id, 'pro');
+  assert.equal(log1After?.plan_id, 'free');
 });
