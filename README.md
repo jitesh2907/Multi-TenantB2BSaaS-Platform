@@ -4,7 +4,7 @@
 
 **Production-grade multi-tenant B2B SaaS core enforcing cryptographic auth, four-role RBAC, atomic Redis rate limiting, metered Stripe billing, and fail-closed PostgreSQL Row-Level Security (RLS) so cross-tenant data leakage is impossible—even if an application `WHERE` clause is omitted.**
 
-> **Live Beta / Walkthrough:** Deploy the Next.js UI (`web/`) on Vercel + API/Worker on Render or Railway + PostgreSQL/Redis on Neon/Upstash, or boot the entire stack locally in 3 commands below (`Live Demo Link: <ADD_VERCEL_URL_AFTER_DEPLOY>`).
+> **Live Vercel Frontend:** [https://multi-tenant-b2-b-saa-s-platform.vercel.app/](https://multi-tenant-b2-b-saa-s-platform.vercel.app/) *(connect `API_INTERNAL_URL` to your hosted API/Postgres/Redis backend, or boot the entire full-stack environment locally in 3 commands below)*
 
 ---
 
@@ -144,4 +144,4 @@ GitHub Actions CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) provi
 
 1. Import `jitesh2907/Multi-TenantB2BSaaS-Platform` into Vercel and set **Root Directory** to `web` (using [`web/vercel.json`](web/vercel.json)).
 2. Add `API_INTERNAL_URL` in Vercel Environment Variables (see [`web/.env.example`](web/.env.example)) pointing to your hosted Backend API URL (`https://...`) so `/api/*` proxies same-origin for `HttpOnly; SameSite=Lax` refresh cookies.
-3. On your hosted Backend API, set `CORS_ORIGIN` and `APP_BASE_URL` to your `https://<app>.vercel.app` URL and set `COOKIE_SECURE=true`.
+3. On your hosted Backend API, set `CORS_ORIGIN` and `APP_BASE_URL` to `https://multi-tenant-b2-b-saa-s-platform.vercel.app` and set `COOKIE_SECURE=true`.
