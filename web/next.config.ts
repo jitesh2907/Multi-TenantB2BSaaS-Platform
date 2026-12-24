@@ -1,9 +1,12 @@
 import type { NextConfig } from 'next';
-
-const apiInternalUrl = process.env.API_INTERNAL_URL ?? 'http://localhost:3001';
+import { resolveApiRewriteDestination } from './src/lib/apiRewrite.ts';
 
 const nextConfig: NextConfig = {
   async rewrites() {
+    const apiInternalUrl = resolveApiRewriteDestination(process.env.API_INTERNAL_URL);
+    if (!apiInternalUrl) {
+      return [];
+    }
     return [
       {
         source: '/api/:path*',

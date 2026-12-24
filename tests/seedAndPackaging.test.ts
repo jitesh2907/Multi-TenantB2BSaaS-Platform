@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
+import { resolveApiRewriteDestination } from '../web/src/lib/apiRewrite.ts';
 import { loadConfig } from '../src/config.ts';
 import type { RuntimeStores } from '../src/runtime/createRuntimeDeps.ts';
 import { InMemoryRedisClient } from '../src/stores/inMemoryStores.ts';
@@ -97,6 +98,19 @@ test('Reproducible packaging files (.gitignore, .env.example, docker-compose.yml
   };
   assert.equal(webVercel.framework, 'nextjs');
   assert.equal(webVercel.outputDirectory, '.next');
+
+  // Next.js rewrite normalization safely handles empty, quoted, schemeless, and valid URLs
+  assert.equal(resolveApiRewriteDestination('', 'production'), null);
+  assert.equal(resolveApiRewriteDestination('<ADD_URL>', 'production'), null);
+  assert.equal(resolveApiRewriteDestination('', 'development'), 'http://localhost:3001');
+  assert.equal(
+    resolveApiRewriteDestination('my-api.onrender.com/', 'production'),
+    'https://my-api.onrender.com',
+  );
+  assert.equal(
+    resolveApiRewriteDestination('"https://api.example.com/"', 'production'),
+    'https://api.example.com',
+  );
 
   const envExample = readFileSync('.env.example', 'utf8');
   assert.match(envExample, /DATABASE_URL=postgres:\/\/app_user:/);
